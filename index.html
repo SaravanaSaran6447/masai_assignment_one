@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fridge Hero 🍳</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Fridge Hero 🍳</h1>
+            <p>Turn your leftovers into magic.</p>
+        </header>
+
+        <main>
+            <section class="card setup-card">
+                <h2>Configuration</h2>
+                <div class="input-group">
+                    <label for="apiKey">Gemini API Key</label>
+                    <input type="password" id="apiKey" placeholder="Enter your Google Gemini API Key" required>
+                    <small class="help-text">Your key is kept local and never sent anywhere except directly to Google.</small>
+                </div>
+            </section>
+
+            <section class="card input-card">
+                <h2>What's in your fridge?</h2>
+                <form id="recipeForm">
+                    <div class="ingredients-container">
+                        <div class="input-group">
+                            <label for="ingredient1">Ingredient 1</label>
+                            <input type="text" id="ingredient1" placeholder="e.g., Chicken breast" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="ingredient2">Ingredient 2</label>
+                            <input type="text" id="ingredient2" placeholder="e.g., Rice" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="ingredient3">Ingredient 3</label>
+                            <input type="text" id="ingredient3" placeholder="e.g., Broccoli" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="magic-button">
+                        <span class="button-text">Cook Magic</span>
+                        <span class="sparkles">✨</span>
+                    </button>
+                </form>
+            </section>
+
+            <section class="card result-card hidden" id="resultContainer">
+                <h2>Your Recipe</h2>
+                <div id="loadingIndicator" class="hidden">
+                    <div class="spinner"></div>
+                    <p>Brewing some magic...</p>
+                </div>
+                <div id="recipeOutput"></div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
